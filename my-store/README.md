@@ -2,6 +2,26 @@
 
 BlueKiosk is a responsive React e-commerce storefront that fetches products from the [Fake Store API](https://fakestoreapi.com/) and provides a simple in-memory shopping cart experience.
 
+[View the live project](https://redi-react-projects-bf5hif1ld-acme-85c01.vercel.app/products)
+
+## Screenshots
+
+### Home
+
+![BlueKiosk home page](docs/screenshots/home.png)
+
+### Products
+
+![BlueKiosk products page](docs/screenshots/products.png)
+
+### Product Details
+
+![BlueKiosk product details page](docs/screenshots/product-details.png)
+
+### Shopping Cart
+
+![BlueKiosk shopping cart](docs/screenshots/cart.png)
+
 ## Features
 
 - Browse products from the Fake Store API
