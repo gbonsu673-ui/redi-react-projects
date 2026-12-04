@@ -1,16 +1,91 @@
-# React + Vite
+# BlueKiosk Store
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+BlueKiosk is a responsive React e-commerce storefront that fetches products from the [Fake Store API](https://fakestoreapi.com/) and provides a simple in-memory shopping cart experience.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Browse products from the Fake Store API
+- Search products by title
+- Filter products by category
+- View individual product details
+- Add products to a shopping cart
+- Increase or decrease item quantities
+- Remove individual items or clear the entire cart
+- View the cart item count and subtotal
+- Responsive layouts styled with Tailwind CSS
+- Confetti feedback when a product is added to the cart
 
-## React Compiler
+## Pages
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Route | Description |
+| --- | --- |
+| `/` | Store welcome page |
+| `/products` | Product search and category browser |
+| `/products/:id` | Product details page |
+| `/cart` | Shopping cart and subtotal summary |
 
-## Expanding the Oxlint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- React
+- React Router
+- TypeScript
+- Vite
+- Tailwind CSS
+- Lucide React
+- Canvas Confetti
+- Oxlint
+
+## Prerequisites
+
+- Node.js
+- npm
+
+Use a current Node.js LTS release. An internet connection is required because product data is loaded from the Fake Store API.
+
+## Run Locally
+
+1. Clone the repository and open the project directory:
+
+```bash
+git clone <repository-url>
+cd reDi-react-projects/my-store
+```
+
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Start the development server:
+
+```bash
+npm run dev
+```
+
+4. Open the local URL printed by Vite in your browser, usually `http://localhost:5173`.
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create a production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run Oxlint |
+
+## Project Structure
+
+```text
+src/
+  components/       Shared header, footer, product card, and cart item components
+  context/          Shopping cart state and context provider
+  pages/            Home, product list, product details, and cart pages
+  App.tsx           Application routes and page layout
+  main.jsx          React entry point and context setup
+  index.css         Global styles
+```
+
+## Data and State
+
+Product data is fetched directly from `https://fakestoreapi.com/products`. The cart is managed with React Context and local component state. Cart contents are kept for the current browser session and are reset when the page reloads.
